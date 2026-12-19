@@ -1,0 +1,18 @@
+{
+  "seed": 114514,
+  "fits": 286,
+  "bootstrap": 5000,
+  "paired": 1361,
+  "validation": 5463,
+  "unique_questions": 4100,
+  "clean": 5452,
+  "eligible_questions": 52298,
+  "direct_higher": 950,
+  "direct_both": 361,
+  "adapt_both": 742,
+  "S_fixed": 87,
+  "S_lost": 48,
+  "corrected": 1482,
+  "lost": 587,
+  "S_increasing": 41
+}

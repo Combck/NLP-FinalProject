@@ -1,0 +1,104 @@
+{
+  "seed": 114514,
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "datasets": "4.8.5",
+    "huggingface-hub": "0.36.2",
+    "sentence-transformers": "5.2.3",
+    "pyarrow": "26.0.1",
+    "seaborn": "0.13.2",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.11.16",
+  "gpu": "NVIDIA GeForce RTX 3090 Ti",
+  "torch_gpu": "2.13.0+cu130",
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 216,
+      "loss": 0.9066643593206206,
+      "seconds": 40.057919700979255
+    },
+    {
+      "epoch": 2,
+      "updates": 216,
+      "loss": 0.8625479784476509,
+      "seconds": 39.859416480059735
+    },
+    {
+      "epoch": 3,
+      "updates": 216,
+      "loss": 0.791628383981656,
+      "seconds": 39.81497518904507
+    },
+    {
+      "epoch": 4,
+      "updates": 216,
+      "loss": 0.6891395940581496,
+      "seconds": 39.852409900981
+    },
+    {
+      "epoch": 5,
+      "updates": 216,
+      "loss": 0.6037760511075261,
+      "seconds": 39.889558625989594
+    }
+  ],
+  "training_seconds": 202.36280342796817,
+  "timings": {
+    "qe_tf1": {
+      "seconds": 1.865,
+      "width": 11614,
+      "iterations": 46
+    },
+    "qe_tf2": {
+      "seconds": 5.155,
+      "width": 60000,
+      "iterations": 44
+    },
+    "qe_encoding": {
+      "seconds": 72.113,
+      "width": 1153
+    },
+    "qe_minilm": {
+      "seconds": 0.284,
+      "iterations": 49
+    },
+    "qe_hierarchy": {
+      "seconds": 0.749,
+      "iterations": 80
+    },
+    "qnli_tf1": {
+      "seconds": 7.511,
+      "width": 54372,
+      "iterations": 63
+    },
+    "qnli_tf2": {
+      "seconds": 17.434,
+      "width": 60000,
+      "iterations": 65
+    },
+    "qnli_encoding": {
+      "seconds": 612.872,
+      "width": 1153
+    },
+    "qnli_direct": {
+      "seconds": 0.229
+    },
+    "qnli_adapt": {
+      "seconds": 1.848,
+      "iterations": 32
+    }
+  },
+  "reproduction": {
+    "rows": 29471,
+    "models": 12,
+    "changed": 0,
+    "max_probability_difference": 0.0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "seed": 114514,
+  "qe": ["ailsntua/QEvasion", "3afc18f0b582b3cfdb927822cff57ddc6e871f9c"],
+  "qnli": ["nyu-mll/glue", "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c"],
+  "roberta": ["FacebookAI/roberta-base", "e2da8e2f811d1448a5b465c236feacd80ffbac7b"],
+  "minilm": ["sentence-transformers/all-MiniLM-L6-v2", "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"],
+  "labels": ["Clear Reply", "Ambivalent", "Clear Non-Reply"],
+  "fine": ["Explicit", "Implicit", "Dodging", "General", "Deflection", "Partial/half-answer", "Declining to answer", "Claims ignorance", "Clarification"],
+  "parent": [0, 1, 1, 1, 1, 1, 2, 2, 2],
+  "target": ["entailment", "not_entailment"],
+  "max_length": 512, "epochs": 5, "lr": 0.00001, "batch": 4, "accumulate": 4,
+  "minilm_max": 256, "encode_batch": 64, "class_weight": "balanced",
+  "C": 1.0, "max_iter": 1000, "min_df": 2, "max_features": 60000
+}
