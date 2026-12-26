@@ -6,6 +6,15 @@
 
 进入 `FinalCV` 目录执行 `python verify_summary.py`，可用标准库核对三分类指标、三折选择和跨场景迁移均值。该目录中同时保留了表现下降的实验和配对差值区间。
 
+| 期末报告 | 对应记录 |
+|---|---|
+| 表4 至表6、图3，访谈分类和拒答 | [三类成绩与子问题计数](FinalCV/summary/test_metrics.csv)、[混淆矩阵](FinalCV/summary/confusion.json)、[差值区间](FinalCV/summary/test_intervals.csv) |
+| 图4、图5，损失与验证成绩 | [双片段四十轮](FinalCV/summary/MN.csv)、[三折逐轮记录](FinalCV/summary/cv_history.csv)、[轮次选择](FinalCV/summary/cv_scores.csv) |
+| 表8，阅读范围变化 | [相同输入、延长回答和多个窗口的比较](FinalCV/summary/by_window.csv) |
+| 表10、表11、图6，迁移和标注量 | [每次取样](FinalCV/summary/target_runs.csv)、[均值和标准差](FinalCV/summary/target_means.csv)、[差值区间](FinalCV/summary/target_intervals.csv) |
+
+四组改进在汇总表中依次记为 `L9`（开头与策略）、`Q40_MN`（双片段）、`FT_G`（连续阅读）和 `FT_W2`（全文窗口）。由三折验证选出连续阅读模型进行 QNLI 迁移。原始问答、逐条预测和模型权重均未上传。
+
 ## 早期实验中的 QNLI 取样方式
 
 在 QNLI 上标注 10474 条记录时，每题取一句可以覆盖 10474 个问题，每题取两句可以覆盖 5237 个问题。固定 MiniLM 表示和逻辑回归训练方法，十次配对抽样中每题两句的 Macro-F1 都较高。平均提高 0.566 个百分点，按问题和抽样轮次重抽样得到的 95% 区间为 0.332 至 0.810 个百分点。同一问题下两句排序的差值区间包含 0。
@@ -14,16 +23,16 @@
 
 ![等预算条件下的配对差异](results/figures/paired.png)
 
-## 直接复核公开结果
+## 复核早期取样实验和原始基线
 
 从仓库根目录运行 `python verify_public.py`。该脚本仅使用 Python 标准库，从混淆矩阵计算分类指标，核对逐次训练的均值、标准差、抽样编号和配对差值。重新计算 5000 次重抽样区间需要按下文生成逐条预测。
 
-| 正文内容 | 结果文件 | 计算方式 |
+| 早期实验 | 结果文件 | 计算方式 |
 |---|---|---|
-| 图1、图2 | [回答类别](results/labels.png)、[混淆矩阵](results/figures/qe.png) | 图1右侧统计训练集的九类回答策略，图2按测试集的真实类别逐行比较 |
-| 表4、表6 | [metrics.json](results/metrics.json)、[metrics.csv](results/metrics.csv) | 混淆矩阵按真实类别排列行，预测类别排列列。S 的结果见 curves.csv |
-| 表7、表8 | [curves.csv](results/curves.csv)、[runs.csv](results/runs.csv) | 完整训练的 repeat 为 −1，其余为 0 到 9。标准差取样本标准差 |
-| 表9、图4 | [paired.csv](results/paired.csv)、[intervals.csv](results/intervals.csv) | 同次取样的两份互补训练分别计分，再平均。差值为 W 减去 P |
+| 类别分布 | [回答类别](results/labels.png)、[混淆矩阵](results/figures/qe.png) | 训练集按九类回答策略统计，测试集按真实类别逐行比较 |
+| 分类成绩 | [metrics.json](results/metrics.json)、[metrics.csv](results/metrics.csv) | 混淆矩阵按真实类别排列行，预测类别排列列。S 的结果见 curves.csv |
+| 各档数据量 | [curves.csv](results/curves.csv)、[runs.csv](results/runs.csv) | 完整训练的 repeat 为 −1，其余为 0 到 9。标准差取样本标准差 |
+| 取样差异 | [paired.csv](results/paired.csv)、[intervals.csv](results/intervals.csv) | 同次取样的两份互补训练分别计分，再平均。差值为 W 减去 P |
 | 答案排序、重复文本 | [groups.csv](results/groups.csv)、[checks.json](results/checks.json) | clean 排除与训练问题或候选句完全相同的 11 条验证记录 |
 | 运行配置与复现 | [config.json](config.json)、[summary.json](results/summary.json) | 数据版本、依赖、损失、耗时及两次基线运行的核对结果 |
 
@@ -88,4 +97,4 @@ efficiency.py 全部使用 6 个计算线程。并行运行时，tf 可分别指
 
 分析以 5463 条验证记录的 Macro-F1 为主指标。每轮同时重抽十个抽样编号和 4100 个问题，问题下的记录共用权重，重新计算混淆矩阵。排序分析在 1361 个完整问题上重抽样。各重复实验先计算指标，再平均。对完整训练结果只重抽验证问题。区间取 5000 轮结果的第 2.5 和第 97.5 百分位数。
 
-生成的 predictions.csv、cases.csv、example_selection.csv 和 efficiency_predictions.npz 保存在本地。表5中的行号依次为 260、71、209、54、299。表10按正确次数差值取两个方向的各两条，另取一条共同错误最多的记录。所有行号均从 0 开始。复核.ipynb 可在本地生成 predictions.csv 后执行。
+生成的 predictions.csv、cases.csv、example_selection.csv 和 efficiency_predictions.npz 保存在运行目录。早期访谈案例行号依次为 260、71、209、54、299。取样实验的案例按正确次数差值在两个方向各取两条，另取一条共同错误最多的记录。所有行号均从 0 开始。生成 predictions.csv 后可执行复核.ipynb。
