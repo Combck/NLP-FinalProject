@@ -1,0 +1,8 @@
+/.venv/
+/cache/
+/FineTune/
+/results/
+/work/
+/scratch/
+/checkpoints/
+/queue/
